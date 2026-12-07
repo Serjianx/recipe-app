@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+actor "Пользователь" as U
+actor "Модератор" as M
+rectangle "Приложение рецептов" {
+  usecase "Регистрация" as UC6
+  usecase "Вход" as UC7
+  usecase "Поиск рецептов" as UC1
+  usecase "Просмотр рецепта" as UC2
+  usecase "Добавление рецепта" as UC3
+  usecase "Модерация рецепта" as UC4
+  usecase "Удаление рецепта" as UC5
+}
+U --> UC6
+U --> UC7
+U --> UC1
+U --> UC2
+U --> UC3
+M --> UC7
+M --> UC4
+M --> UC5
+UC3 ..> UC7 : <<include>>
+@enduml
